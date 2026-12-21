@@ -1,0 +1,11 @@
+[Unit]
+Description=Healthcare survey Flask application
+After=network.target
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/health_survey
+EnvironmentFile=/home/ubuntu/health_survey/.env
+ExecStart=/home/ubuntu/health_survey/.venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 app:app
+Restart=always
+[Install]
+WantedBy=multi-user.target
