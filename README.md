@@ -38,9 +38,20 @@ A complete Flask + MongoDB survey and Python analysis pipeline, designed for hea
 4. Copy `deploy/health-survey.service` to `/etc/systemd/system/health-survey.service`; run `sudo systemctl daemon-reload && sudo systemctl enable --now health-survey` and inspect `sudo journalctl -u health-survey -n 50`.
 5. Replace `YOUR_DOMAIN_OR_PUBLIC_IP` in `deploy/nginx.conf`, copy it to `/etc/nginx/sites-available/health-survey`, symlink it in `/etc/nginx/sites-enabled/`, test with `sudo nginx -t`, and reload with `sudo systemctl reload nginx`.
 6. Point DNS to the EC2 IP; configure TLS with Certbot (`sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx -d yourdomain.example`). Use HTTPS for any real responses.
+   
 7. Visit `https://yourdomain.example/health`, then test a consented form submission and verify it exists in MongoDB. Monitor logs and configure backups, access controls, updates, and retention rules before production collection.
+   
+## AWS Deployment Status and Submission Note: 
 
-**Deployment status:** AWS hosting requires your own AWS account, server, DNS, and MongoDB credentials. The ZIP provides deployment configuration and instructions, but does **not** claim a live deployment.
+I attempted to deploy my Healthcare Income and Expenditure Survey application on Amazon Web Services (AWS), as required by the assignment. Unfortunately, I encountered a technical difficulty during AWS account registration. The SMS verification code required to complete my account activation was not delivered to my registered phone number.
+
+I contacted AWS Support and submitted a support request to resolve the issue. However, the verification problem remained unresolved before the assignment submission deadline, preventing me from completing the AWS deployment.
+
+As an alternative submission method permitted by the assignment instructions, I uploaded my project files to GitHub. The repository includes the Flask application, MongoDB integration code, Python data processing scripts, Jupyter Notebook, exported visualizations, project documentation, and AWS deployment configuration files.
+
+Although AWS hosting remains incomplete, deployment instructions and configuration files are included to support future deployment once my AWS account verification issue is resolved.
+GitHub Repository:
+https://github.com/cynthia-ugwuzor/healthcare-income-expenditure-survey
 
 ## Privacy, security and limitations
 This is an academic prototype, not a production-grade healthcare-data platform. Obtain informed consent, publish a privacy notice, define retention/deletion policy, restrict database access, use TLS, apply CSRF protection and rate limiting before public deployment, and do not collect medical diagnoses or identifiers. Survey results and charts are not fabricated. If the CSV is empty, the notebook displays an explanatory message instead of generating misleading charts.
